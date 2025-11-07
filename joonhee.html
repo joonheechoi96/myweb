@@ -5,6 +5,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>JoonHee | Back End Developer</title>
 
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.css"
+    />
+    <script src="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.js"></script>
+
     <!-- 파비콘 적용 -->
     <link rel="icon" href="j1.favicon.ico" />
     <!--(참고) 파비콘 만들기 : https://iconifier.net-->
@@ -40,13 +46,17 @@
       <nav>
         <ul>
           <li class="tooltip1">
-            <a href="#instagram"><img src="/images/insta2-Photoroom.png" /></a>
+            <a href="https://www.instagram.com/joonheechoi/" target="_blank"
+              ><img src="/images/insta2-Photoroom.png"
+            /></a>
           </li>
           <li class="tooltip2">
-            <a href="#github"><img src="/images/github2-Photoroom.png" /></a>
+            <a href="https://github.com/joonheechoi96" target="_blank"
+              ><img src="/images/github2-Photoroom.png"
+            /></a>
           </li>
-          <li class="tooltip3">
-            <a href="#email">E-mail</a>
+          <li class="tooltip3" data-tooltip="메일 주소 복사">
+            <a href="#E-mail" id="copyEmail">E-mail</a>
           </li>
         </ul>
       </nav>
@@ -55,7 +65,8 @@
       <div class="inner">
         <!--로고-->
         <a href="joonhee.html" class="logo">
-          <img src="images/J1-Photoroom.png" alt="로고" />
+          <span><img src="images/port2-Photoroom.png" alt="로고" /></span>
+          <span>JH's Portfolio</span>
         </a>
 
         <!-- 메뉴 -->
@@ -119,46 +130,108 @@
             <span style="--i: 15">r</span>
           </p>
         </div>
+        <div class="circle-wrap">
+          <div class="circle-out">
+            <svg class="circle" width="400" height="400" viewBox="0 0 200 200">
+              <circle
+                cx="100"
+                cy="100"
+                r="90"
+                stroke=""
+                stroke-width="10"
+                fill="none"
+              />
+            </svg>
+          </div>
+        </div>
       </div>
     </section>
 
     <!-- ABOUT -->
     <section id="about" class="about">
       <div class="inner">
-        <h2 class="title">ABOUT</h2>
-        <div class="about__wrapper">
-          <div class="about__img scroll-spy">
-            <div class="about__img1">
-              <img src="images/profile.jpg" id="profile1" alt="프로필" />
-            </div>
-            <div class="about__img2">
-              <img src="images/profile.jpg" id="profile2" alt="프로필" />
-              <img src="images/profile.jpg" id="profile3" alt="프로필" />
-            </div>
-          </div>
-          <div class="about__text">
-            <!-- 본인 슬로건, 이름, 학력 또는 교육 사항 등 작성 -->
-            <strong class="slogan">Simple is Best</strong>
-            <h3>Kim Jae Hyun (1900.10.15)</h3>
-            <div>
-              <h4>EDUCATION</h4>
-              <ul>
-                <li>10.03 ~ 12.02 00학교 00과 졸업</li>
-                <li>
-                  25.04 ~ 25.10 클라우드(AWS)활용 자바/스프링 개발 부트캠프 수료
-                </li>
-              </ul>
-            </div>
-          </div>
-        </div>
+        <h2 class="title scroll-spy">ABOUT</h2>
+        <div class="port">
+          <div class="port__img">
+            <div class="swiper scroll-spy">
+              <!-- Additional required wrapper -->
+              <div class="swiper-wrapper">
+                <!-- Slides -->
+                <div class="swiper-slide">
+                  <img src="images/byungari.png" />
+                </div>
+                <div class="swiper-slide">
+                  <img src="images/github.png" />
+                </div>
+                <div class="swiper-slide">
+                  <img src="images/me1.jpg" />
+                </div>
 
-        <!-- 연락처 버튼 -->
-        <div class="about__btn">
-          <a href="#contact">
-            <img src="images/icon/icon_contact.png" />CONTACT
-          </a>
+                <div class="swiper-slide"></div>
+                <div class="swiper-slide">
+                  <img src="images/vacation.jfif" />
+                </div>
+                <div class="swiper-slide">
+                  <img src="images/hanroro.jfif" />
+                </div>
+              </div>
+              <!-- If we need pagination -->
+              <div class="swiper-pagination"></div>
+
+              <!-- If we need navigation buttons -->
+              <div class="swiper-button-prev"></div>
+              <div class="swiper-button-next"></div>
+            </div>
+          </div>
+          <div class="port__text scroll-spy">
+            <h3>프로젝트명</h3>
+            <ul>
+              <li><span>주요 기능 : </span>주요 기능 설명</li>
+              <li>
+                <span>적용 기술 : </span>HTML, CSS, JS, React, Java, Spring Boot
+              </li>
+              <li><span>GitHub : </span>깃허브 주소</li>
+              <li><span>URL : </span>배포 주소</li>
+            </ul>
+            <div class="btn-group">
+              <a href="javascript:void(0)" class="btn">README</a>
+              <a
+                href="javascript:void(0)"
+                class="btn btn--brown btn-modal-image"
+                data-image-src="images/work_1.jpg"
+                >이미지</a
+              >
+            </div>
+          </div>
         </div>
       </div>
     </section>
+    <section class="skill" id="skill">
+      <div class="inner">
+        <h2 class="title scroll-spy">SKILL</h2>
+        <div class="skill-wrapper">
+          <div class="skilltype" id="FrontEnd">
+            <div class="skillname">FrontEnd</div>
+            <div class="skillbox">
+              <div class="front">
+                <img src="/images/JavaScript.png" />&nbsp;JavaScript
+              </div>
+              <div class="front"><img src="/images/React.png" />React</div>
+            </div>
+          </div>
+          <div class="skilltype" id="BackEnd">
+            <div class="skillname">BackEnd</div>
+            <div class="skillbox">
+              <div class="back">
+                <img
+                  src="/images/Java.png"
+                />&nbsp;&nbsp;&nbsp;Java&nbsp;&nbsp;&nbsp;
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section id="project" class="project"></section>
   </body>
 </html>

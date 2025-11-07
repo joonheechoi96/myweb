@@ -1,0 +1,806 @@
+/* common */
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  /* 스크롤 이동을 부드럽게 */
+  scroll-behavior: smooth;
+}
+body {
+  font-family: "Bitcount Grid Single", system-ui;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.6;
+  color: #333;
+  background-color: white;
+}
+.logo {
+  display: flex;
+}
+.logo span {
+  display: flex;
+  text-align: center;
+  justify-content: center;
+}
+.logo span:nth-child(2) {
+  padding-top: 16px;
+  padding-left: 10px;
+  font-size: 20px;
+  height: 40px;
+}
+.logo span:nth-child(2):hover {
+  animation: 16s ease-in-out infinite 4.5s;
+}
+
+.about .title {
+  font-size: 50px;
+  opacity: 0;
+  transform: translateY(-50px);
+}
+
+.about .title.show {
+  opacity: 1;
+  transition: 1.5s;
+  transform: translateY(0);
+}
+.about .title:hover {
+  cursor: pointer;
+  background-position: right; /* ← 왼쪽에서 오른쪽으로 이동 */
+}
+/* 영문에만 적용할 포트*/
+.font-en {
+  font-family: "Bitcount Grid Single", system-ui;
+}
+
+a {
+  /* 밑줄 제거 */
+  text-decoration: none;
+  color: inherit;
+}
+
+img {
+  /* 이미지가 인라인 요소라서 발생하는 문자 기준선(Baseline) 아래의 공간을 제거하기 위해 */
+  display: block;
+}
+
+header {
+  font-family: "Bitcount Grid Single", system-ui;
+  background-color: white;
+  box-shadow: 0 8px 20px rgba(204, 204, 204, 0.8);
+  border-bottom: 2px solid rgb(177, 177, 177);
+  /* 고정된 헤더 만들기 */
+  position: fixed;
+  top: 0px;
+  left: 0px;
+  width: 100%;
+  z-index: 10;
+  transition: box-shadow 0.5s ease;
+
+  opacity: 0;
+  animation: fadeIn1 1s ease forwards 4.5s;
+}
+
+header > .inner {
+  height: 70px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+header nav ul {
+  display: flex;
+}
+
+header nav ul li {
+  padding: 10px 20px;
+  font-weight: bold;
+  font-size: 20px;
+}
+
+header nav ul li a {
+  position: relative;
+  display: inline-block;
+  font-size: 20px;
+  padding: 0.3px;
+  color: white;
+  transition: color 0.5s ease; /* 부드럽게 전환 */
+  text-shadow: 2px 2px 4px rgb(151, 150, 150);
+}
+
+header nav ul li:nth-child(1) a:hover {
+  background-position: right; /* ← 왼쪽에서 오른쪽으로 이동 */
+  text-shadow: 2px 1px 2px #b2b3f7;
+}
+header nav ul li:nth-child(2) a:hover {
+  background-position: right; /* ← 왼쪽에서 오른쪽으로 이동 */
+  text-shadow: 2px 1px 2px #ffc6c6;
+}
+header nav ul li:nth-child(3) a:hover {
+  background-position: right; /* ← 왼쪽에서 오른쪽으로 이동 */
+  text-shadow: 2px 1px 2px #fff1cb;
+}
+header nav ul li:nth-child(4) a:hover {
+  background-position: right; /* ← 왼쪽에서 오른쪽으로 이동 */
+  text-shadow: 2px 1px 2px #c2e2fa;
+}
+
+.inner {
+  max-width: 1200px;
+  /* 가로 너비를 가진 블록 요소의 가운데 정렬 */
+  margin: 0 auto;
+}
+
+header .logo img {
+  width: 60px;
+}
+
+.info {
+  font-family: "Bitcount Grid Single", system-ui;
+  position: fixed;
+  bottom: -20px;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 320px; /* 가로로 길게 */
+  height: 80px; /* 세로는 짧게 */
+  background-color: white;
+  border: 2px solid rgb(177, 177, 177);
+  border-radius: 50px; /* ← 반원 효과 핵심! height 절반 이상 주면 됨 */
+  opacity: 0.5;
+  z-index: 10;
+  align-items: center;
+  justify-content: center;
+  display: flex;
+  opacity: 0;
+  animation: fadeIn2 1s ease forwards;
+  animation-delay: 4.5s; /* 3초 뒤에 시작 */
+}
+
+@keyframes fadeIn2 {
+  to {
+    opacity: 0.5;
+  }
+}
+.info > nav {
+  align-items: center;
+  justify-content: center;
+}
+
+.info nav ul {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 30px; /* ← li 사이 일정 간격 */
+  list-style: none; /* 기본 점 제거 */
+  padding: 0;
+  margin: 0;
+}
+
+.info nav ul li {
+  display: flex; /* 내부 글자 중앙정렬 */
+  align-items: center;
+  justify-content: space-around;
+  margin: -7.5px;
+  font-weight: bold;
+  border-radius: 50%;
+  border: none;
+  height: 60px;
+  width: 75px;
+  background-color: transparent;
+  color: #ff8f8f;
+  transition: background-color 0.3s ease;
+}
+
+.info nav ul li:nth-child(1) a img {
+  width: 50px;
+}
+
+.info nav ul li:nth-child(2) a img {
+  width: 70px;
+}
+.info nav ul li:hover {
+  background-color: rgba(190, 190, 190, 0.5);
+}
+
+.info nav ul li a {
+  position: relative;
+}
+
+.tooltip1,
+.tooltip2,
+.tooltip3 {
+  position: relative;
+  display: inline-block;
+  cursor: pointer;
+}
+.tooltip1::after {
+  content: "인스타그램 방문";
+  position: absolute;
+  bottom: 120%;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(0, 0, 0, 0.8);
+  color: white;
+  padding: 6px 10px;
+  border-radius: 6px;
+  font-size: 12px;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.tooltip1:hover::after {
+  opacity: 1;
+  transform: translateX(-50%) translateY(-5px);
+}
+.tooltip2::after {
+  content: "깃허브 방문";
+  position: absolute;
+  bottom: 120%;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(0, 0, 0, 0.8);
+  color: white;
+  padding: 6px 10px;
+  border-radius: 6px;
+  font-size: 12px;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.tooltip3 {
+  animation: colorChange3 16s ease-in-out infinite 4.5s;
+}
+.tooltip2:hover::after {
+  opacity: 1;
+  transform: translateX(-50%) translateY(-5px);
+}
+.tooltip3::after {
+  content: attr(data-tooltip);
+  position: absolute;
+  bottom: 120%;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(0, 0, 0, 0.8);
+  color: white;
+  padding: 6px 10px;
+  border-radius: 6px;
+  font-size: 12px;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.tooltip3:hover::after {
+  opacity: 1;
+  transform: translateX(-50%) translateY(-5px);
+}
+
+.visual {
+  /* 헤더가 fixed 되어 일반 배치 흐름에서 벗어남 (주변 요소들과 상호작용하지 않음) 
+    헤더 다음에 오는 요소는 헤더의 높이만큼 외부 여백 추가 */
+  margin-top: 60px;
+  width: 100%;
+  display: flex;
+  background-color: white;
+  z-index: 0;
+}
+
+.visual > .inner {
+  height: calc(100vh - 60px); /* 첫번째 섹션이 뷰포트에 가득 차도록 */
+  font-size: 30px;
+  display: flex;
+  align-items: center;
+  font-family: "Bitcount Grid Single", system-ui;
+  letter-spacing: -2px;
+}
+
+.visual a {
+  font-family: "Bitcount Grid Single", system-ui;
+}
+.visualfirst .text-animate {
+  transform: translateX(0);
+  animation: textShaketoLeft 10s ease-in-out infinite 4.5s;
+}
+.visualsecond .text-animate {
+  transform: translateX(0);
+  animation: textShaketoRight 10s ease-in-out infinite 4.5s;
+}
+.visualfirst,
+.visualsecond {
+  z-index: 2;
+}
+.visualfirst .text-animate {
+  position: absolute;
+  left: 20%;
+  bottom: 50%;
+  color: #000;
+}
+.visualfirst .text-animate:hover {
+  font-weight: bold;
+}
+.visualfirst .text-animate span {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(20px);
+  animation: fadeUp 0.5s ease forwards;
+  animation-delay: calc(
+    var(--i) * 0.05s + 1s
+  ); /* ← 1초 후 시작 + 글자별 0.1초 간격 */
+}
+
+.visualsecond .text-animate {
+  position: absolute;
+  left: 32.3%;
+  bottom: 45%;
+  color: black;
+  animation: colorChange3 16s ease-in-out infinite 4.5s,
+    textShaketoRight 10s ease-in-out infinite 4.5s;
+  transform: translateX(0);
+}
+
+.visualsecond .text-animate:hover {
+  font-weight: bold;
+}
+.visualsecond .text-animate span {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(20px);
+  animation: fadeUp 0.5s ease forwards;
+  animation-delay: calc(
+    var(--i) * 0.05s + 2.5s
+  ); /* ← 1초 후 시작 + 글자별 0.1초 간격 */
+}
+
+.circle-out {
+  transform: rotate(-150deg); /* 위에서부터 그려지게 */
+  background-color: transparent;
+  position: absolute;
+  bottom: 31%;
+  right: 28%;
+}
+
+.circle {
+  transform: rotate(-20deg);
+}
+
+.circle circle {
+  stroke: #3a3a50;
+  stroke-width: 4;
+  fill: none;
+  stroke-dasharray: 565.42;
+  stroke-dashoffset: 565.42;
+  animation: drawErase 12s ease-in-out infinite;
+  animation-delay: 1.2s;
+  border: 1px solid black;
+}
+
+/* ABOUT */
+.about {
+  background-color: white;
+  border-top: none;
+  min-height: 900px;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center; /* 추가: 세로 가운데 정렬 */
+  text-align: center;
+  padding: 60px 0; /* 위아래 여백을 줘서 위로 붙지 않게 */
+}
+
+.about .title {
+}
+.about > .inner {
+}
+
+.about .port {
+  display: flex;
+  margin: 20px;
+  height: 90%;
+  padding-top: 50px;
+}
+.about .port .port__img {
+  width: 40%;
+}
+.about .port .port__text {
+  width: 60%;
+  height: 500px;
+}
+.about .port .port__img .swiper {
+  width: 100%;
+  height: 100%;
+  border-radius: 40%;
+  opacity: 0;
+  transform: translateX(-50px);
+}
+.about .port .port__img .swiper.show {
+  opacity: 1;
+  transform: translateX(0);
+  transition: 1.5s;
+}
+
+.port__img .swiper-slide {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.about .port .port__img .swiper img {
+  border: 3px solid transparent;
+  border-radius: 50%;
+  width: 380px;
+  height: 380px;
+  object-fit: cover;
+}
+
+.swiper-pagination-bullet {
+  background: #fff; /* 점 색상 */
+  opacity: 1; /* Swiper는 기본 0.2~1 투명도 조절 */
+  width: 10px;
+  height: 10px;
+  margin: 0 5px;
+  position: relative;
+  border: 0.5px solid #b2b3f7;
+}
+
+/* 활성화된 점 */
+.swiper-pagination-bullet-active {
+  background: #b2b3f7; /* 활성화 색상 (예: 파란색) */
+  transform: scale(1.2); /* 살짝 커지게 */
+}
+
+.swiper-button-prev,
+.swiper-button-next {
+  color: #b2b3f7; /* 화살표 색상 */
+  width: 30px;
+  height: 30px;
+  background: rgba(255, 255, 255, 0.6); /* 반투명 배경 */
+  border-radius: 30%; /* 둥근 버튼 */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: 0.1s;
+  top: auto;
+  bottom: 30px;
+}
+
+.swiper-button-prev:hover,
+.swiper-button-next:hover {
+  background: #b2b3f7;
+  color: #fff; /* hover 시 화살표 색 반전 */
+}
+
+.about .port .port__text {
+  opacity: 0;
+  transform: translateX(50px);
+}
+.about .port .port__text.show {
+  opacity: 1;
+  transform: translateX(0);
+  transition: 1.5s;
+}
+
+/* skill */
+.skill {
+  background-color: white;
+  border-top: 2px solid white;
+  border-style: dotted;
+  min-height: 900px;
+  height: 100vh;
+  justify-content: center;
+  align-items: center; /* 추가: 세로 가운데 정렬 */
+  text-align: center;
+  padding: 60px 0; /* 위아래 여백을 줘서 위로 붙지 않게 */
+}
+
+.skill .inner {
+  padding-top: 40px;
+}
+
+.skill .inner .title.show {
+  opacity: 1;
+  transition: 1.5s;
+  transform: translateY(0);
+}
+.skill .inner .title {
+  font-size: 50px;
+  opacity: 0;
+  transform: translateY(-50px);
+}
+.skill-wrapper {
+  padding-top: 50px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 40px;
+}
+.skillname {
+  text-align: left;
+  width: 80%;
+}
+.skillbox img {
+  width: 60px;
+}
+.skilltype {
+  font-size: 30px;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+.skillbox {
+  border: 2px solid rgb(177, 177, 177);
+  border-radius: 40px;
+  width: 80%;
+  display: flex;
+  margin: auto;
+  flex-wrap: wrap; /* 넘치면 다음 줄로 자동 이동 */
+  justify-content: flex-start; /* 좌측 정렬 */
+  align-items: center; /* 세로 방향 중앙 정렬 */
+  gap: 10px;
+  font-size: 20px;
+}
+.front {
+  padding: 15px 15px 10px 15px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+.back {
+  padding: 15px 15px 10px 15px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+/* PROJECT */
+.project {
+  background-color: #fff1cb;
+  border-top: 2px solid white;
+  border-style: dotted;
+  min-height: 900px;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center; /* 추가: 세로 가운데 정렬 */
+  text-align: center;
+  padding: 60px 0; /* 위아래 여백을 줘서 위로 붙지 않게 */
+}
+
+/* 글자 하나씩 위로 올라오며 나타나는 효과 */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn1 {
+  to {
+    opacity: 1;
+  }
+}
+@keyframes bgChange {
+  0% {
+    background-color: #ffffff;
+  } /* 흰색 */
+  25% {
+    background-color: #f5efff;
+  } /* 빨강 */
+  50% {
+    background-color: #cdc1ff;
+  }
+  75% {
+    background-color: #a294f9;
+  }
+  100% {
+    background-color: white;
+  }
+}
+
+@keyframes colorChange {
+  0% {
+    color: #ff8f8f;
+  } /* 흰색 */
+  25% {
+    color: #ffcece;
+  } /* 빨강 */
+  50% {
+    color: #a294f9;
+  }
+  75% {
+    color: #ffcece;
+  }
+  100% {
+    color: #ff8f8f;
+  }
+}
+
+@keyframes colorChange2 {
+  0% {
+    color: #000;
+  }
+  12.5% {
+    color: #db4444;
+  }
+  25% {
+    color: #f0a13b;
+  }
+  37.5% {
+    color: #f6f860;
+  }
+  50% {
+    color: #7dff6c;
+  }
+  62.5% {
+    color: #5fc0f8;
+  }
+  75% {
+    color: #252e63;
+  }
+  87.5% {
+    color: #ae46df;
+  }
+  100% {
+    color: #000;
+  }
+}
+@keyframes drawPartial {
+  to {
+    stroke-dashoffset: 60; /* 남기는 양 조절 (값이 클수록 덜 그려짐) */
+  }
+}
+
+@keyframes delayedFade {
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes drawErase {
+  0% {
+    stroke-dashoffset: 565.4; /* 완전히 감춤 */
+    opacity: 0;
+  }
+  25% {
+    stroke-dashoffset: 60;
+    opacity: 1; /* 일부만 남기고 그려짐 */
+  }
+  50% {
+    stroke-dashoffset: 60; /* 일부만 남기고 그려짐 */
+  }
+  60% {
+    stroke-dashoffset: 565; /* 일부만 남기고 그려짐 */
+  }
+  90% {
+    stroke-dashoffset: 565; /* 다시 감춤 */
+    opacity: 0;
+  }
+}
+
+@keyframes shadowChange {
+  0% {
+    box-shadow: 0 12px 20px #ff8f8f;
+  } /* 흰색 */
+  25% {
+    box-shadow: 0 12px 20px #ffcece;
+  } /* 빨강 */
+  50% {
+    box-shadow: 0 12px 20px #a294f9;
+  }
+  75% {
+    box-shadow: 0 12px 20px #ffcece;
+  }
+  100% {
+    box-shadow: 0 12px 20px #ff8f8f;
+  }
+}
+
+@keyframes textShaketoLeft {
+  0% {
+    transform: translateX(0);
+  }
+  10% {
+    transform: translateX(0);
+  }
+  32% {
+    transform: translateX(-45px);
+  }
+  35% {
+    transform: translateX(-45px);
+  }
+  38% {
+    transform: translateX(0);
+  }
+  97% {
+    transform: translateX(4);
+  }
+  98% {
+    transform: translateX(8);
+  }
+  98% {
+    transform: translateX(10);
+  }
+  99% {
+    transform: translateX(10);
+  }
+  100% {
+    transform: translateX(0);
+  }
+}
+
+@keyframes textShaketoRight {
+  0% {
+    transform: translateX(0);
+  }
+  10% {
+    transform: translateX(0);
+  }
+  32% {
+    transform: translateX(45px);
+  }
+  35% {
+    transform: translateX(45px);
+  }
+  38% {
+    transform: translateX(0);
+  }
+  97% {
+    transform: translateX(-4);
+  }
+  98% {
+    transform: translateX(-8);
+  }
+  98% {
+    transform: translateX(-10);
+  }
+  99% {
+    transform: translateX(-10);
+  }
+  100% {
+    transform: translateX(0);
+  }
+}
+
+@keyframes colorChange3 {
+  0% {
+    color: #000;
+  }
+  12.5% {
+    color: #ff0000;
+  }
+  25% {
+    color: #ff970e;
+  }
+  37.5% {
+    color: #eef11a;
+  }
+  50% {
+    color: #29ec0f;
+  }
+  62.5% {
+    color: #2327ff;
+  }
+  75% {
+    color: #000e5e;
+  }
+  87.5% {
+    color: #8c01ff;
+  }
+  100% {
+    color: #000;
+  }
+}
