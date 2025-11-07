@@ -78,6 +78,9 @@
             <li><a href="#contact">CONTACT</a></li>
           </ul>
         </nav>
+        <a href="javascript:void[0]" class="btn-hamburger">
+          <span class="material-symbols-outlined">menu</span></a
+        >
       </div>
     </header>
 
@@ -93,7 +96,10 @@
             <span style="--i: 5">m</span>
             <span style="--i: 6">e</span>&nbsp;
             <span style="--i: 7">t</span>
-            <span style="--i: 8">o</span>&nbsp;
+            <span style="--i: 8">o</span>&nbsp;<br
+              class="mobile-lf"
+              style="display: none"
+            />
             <span style="--i: 9">J</span>
             <span style="--i: 10">o</span>
             <span style="--i: 11">o</span>
@@ -118,7 +124,10 @@
             <span style="--i: 3">k</span>
             <span style="--i: 4">e</span>
             <span style="--i: 5">n</span>
-            <span style="--i: 6">d</span>&nbsp;
+            <span style="--i: 6">d</span>&nbsp;<br
+              class="mobile-lf"
+              style="display: none"
+            />
             <span style="--i: 7">D</span>
             <span style="--i: 8">e</span>
             <span style="--i: 9">v</span>
@@ -209,23 +218,46 @@
     <section class="skill" id="skill">
       <div class="inner">
         <h2 class="title scroll-spy">SKILL</h2>
-        <div class="skill-wrapper">
-          <div class="skilltype" id="FrontEnd">
-            <div class="skillname">FrontEnd</div>
-            <div class="skillbox">
-              <div class="front">
-                <img src="/images/JavaScript.png" />&nbsp;JavaScript
-              </div>
-              <div class="front"><img src="/images/React.png" />React</div>
-            </div>
+        <div class="skilltab scroll-spy">
+          <div class="tab">
+            <button class="tablinks" onclick="openCity(event, 'London')">
+              FrontEnd
+            </button>
+            <button class="tablinks" onclick="openCity(event, 'Paris')">
+              BackEnd
+            </button>
+            <button class="tablinks" onclick="openCity(event, 'Tokyo')">
+              Etc
+            </button>
           </div>
-          <div class="skilltype" id="BackEnd">
-            <div class="skillname">BackEnd</div>
-            <div class="skillbox">
-              <div class="back">
-                <img
-                  src="/images/Java.png"
-                />&nbsp;&nbsp;&nbsp;Java&nbsp;&nbsp;&nbsp;
+
+          <!-- Tab content -->
+          <div class="tabcontent-wrapper">
+            <div id="London" class="tabcontent">
+              <div class="icon">
+                <img src="/images/JavaScript.png" />
+                <pre>JavaScript</pre>
+              </div>
+              <div class="icon">
+                <img src="/images/HTML5.png" />
+                <pre>HTML</pre>
+              </div>
+              <div class="icon">
+                <img src="/images/CSS3.png" />
+                <pre>CSS</pre>
+              </div>
+            </div>
+            <div id="Paris" class="tabcontent">
+              <div class="icon">
+                <img src="/images/Java.png" />
+                <pre>Java</pre>
+              </div>
+            </div>
+
+            <div id="Tokyo" class="tabcontent">
+              <div class="icon">
+                <img src="/images/Git.png" />
+                <pre>Git</pre>
               </div>
             </div>
           </div>

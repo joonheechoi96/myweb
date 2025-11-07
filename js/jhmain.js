@@ -10,7 +10,7 @@ spyEls.forEach(function (spyEl, index) {
   console.log(spyEl, index);
   new ScrollMagic.Scene({
     triggerElement: spyEl, //감시할 장면 추가 및 옵션 지정
-    triggerHook: 0.5, // 화면의 50% 지점에서 보여짐 여부 감시 (0~1 지정)\
+    triggerHook: 0.8, // 화면의 50% 지점에서 보여짐 여부 감시 (0~1 지정)\
   })
     .setClassToggle(spyEl, "show") // 요소가 화면에 보이면 show 클래스 추가
     .addTo(controller); // 컨트롤ㄹ에 장면을 할당 (필수!)
@@ -88,4 +88,45 @@ window.addEventListener("scroll", function (event) {
     headerProject.style.color = "#fff1cb";
     headerContact.style.color = "#fff";
   }
+});
+
+function openCity(evt, cityName) {
+  // Declare all variables
+  var i, tabcontent, tablinks;
+
+  // Get all elements with class="tabcontent" and hide them
+  tabcontent = document.getElementsByClassName("tabcontent");
+  for (i = 0; i < tabcontent.length; i++) {
+    tabcontent[i].style.display = "none";
+  }
+
+  // Get all elements with class="tablinks" and remove the class "active"
+  tablinks = document.getElementsByClassName("tablinks");
+  for (i = 0; i < tablinks.length; i++) {
+    tablinks[i].className = tablinks[i].className.replace(" active", "");
+  }
+
+  // Show the current tab, and add an "active" class to the button that opened the tab
+  document.getElementById(cityName).style.display = "block";
+  evt.currentTarget.className += " active";
+}
+
+// 모바일용 메뉴
+
+const hamburgerBtn = document.querySelector(".btn-hamburger");
+const navEl = document.querySelector("header nav");
+const navLinks = document.querySelectorAll("header nav a");
+
+hamburgerBtn.addEventListener("click", function () {
+  /* if (navEl.classList.contains("active")) {
+    navEl.classList.remove("active");
+  } else {
+    navEl.classList.add("active");
+  } */
+  navEl.classList.toggle("active");
+});
+navLinks.forEach((link) => {
+  link.addEventListener("click", function () {
+    navEl.classList.remove("active");
+  });
 });
